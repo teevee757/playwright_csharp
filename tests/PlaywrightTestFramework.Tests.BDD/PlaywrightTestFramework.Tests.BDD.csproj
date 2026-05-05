@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>PlaywrightTestFramework.Tests.BDD</RootNamespace>
+    <AssemblyName>PlaywrightTestFramework.Tests.BDD</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PlaywrightTestFramework.Core\PlaywrightTestFramework.Core.csproj" />
+    <ProjectReference Include="..\..\src\PlaywrightTestFramework.PageObjects\PlaywrightTestFramework.PageObjects.csproj" />
+    <ProjectReference Include="..\..\src\PlaywrightTestFramework.Api\PlaywrightTestFramework.Api.csproj" />
+    <ProjectReference Include="..\..\src\PlaywrightTestFramework.Data\PlaywrightTestFramework.Data.csproj" />
+    <ProjectReference Include="..\..\src\PlaywrightTestFramework.Mocks\PlaywrightTestFramework.Mocks.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Playwright.NUnit" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="NUnit.Analyzers" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Reqnroll" />
+    <PackageReference Include="Reqnroll.NUnit" />
+    <PackageReference Include="Reqnroll.Tools.MsBuild.Generation" />
+    <PackageReference Include="FluentAssertions" />
+  </ItemGroup>
+
+</Project>

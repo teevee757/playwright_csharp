@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        dotnet-version: ['9.0.x']
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ matrix.dotnet-version }}
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Build
+      run: dotnet build --no-restore --configuration Release
+    
+    - name: Start demo applications
+      run: |
+        docker compose up -d
+        echo "Waiting for services to be healthy..."
+        timeout 60 bash -c 'until curl -sf http://localhost:5000/health > /dev/null; do sleep 2; done'
+        timeout 60 bash -c 'until curl -sf http://localhost:5001/health > /dev/null; do sleep 2; done'
+        echo "Demo applications are ready!"
+    
+    - name: Install Playwright browsers
+      run: pwsh src/PlaywrightTestFramework.Core/bin/Release/net9.0/playwright.ps1 install --with-deps
+    
+    - name: Run unit tests
+      run: dotnet test tests/PlaywrightTestFramework.Tests.Unit --no-build --configuration Release --verbosity normal --logger "trx;LogFileName=unit-test-results.trx"
+    
+    - name: Run integration tests
+      run: dotnet test tests/PlaywrightTestFramework.Tests.Integration --no-build --configuration Release --verbosity normal --logger "trx;LogFileName=integration-test-results.trx"
+    
+    - name: Run BDD tests
+      run: dotnet test tests/PlaywrightTestFramework.Tests.BDD --no-build --configuration Release --verbosity normal --logger "trx;LogFileName=bdd-test-results.trx"
+    
+    - name: Stop demo applications
+      if: always()
+      run: docker compose down
+    
+    - name: Upload test results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: test-results
+        path: |
+          **/TestResults/*.trx
+          **/test-results/
+          **/screenshots/
+          **/traces/
+    
+    - name: Publish test report
+      uses: dorny/test-reporter@v1
+      if: always()
+      with:
+        name: Test Results
+        path: '**/TestResults/*.trx'
+        reporter: dotnet-trx

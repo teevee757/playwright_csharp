@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>PlaywrightTestFramework.Tests.Unit</RootNamespace>
+    <AssemblyName>PlaywrightTestFramework.Tests.Unit</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PlaywrightTestFramework.Core\PlaywrightTestFramework.Core.csproj" />
+    <ProjectReference Include="..\..\src\PlaywrightTestFramework.PageObjects\PlaywrightTestFramework.PageObjects.csproj" />
+    <ProjectReference Include="..\..\src\PlaywrightTestFramework.Api\PlaywrightTestFramework.Api.csproj" />
+    <ProjectReference Include="..\..\src\PlaywrightTestFramework.Data\PlaywrightTestFramework.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="NUnit.Analyzers" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="FsCheck" />
+    <PackageReference Include="FsCheck.NUnit" />
+  </ItemGroup>
+
+</Project>

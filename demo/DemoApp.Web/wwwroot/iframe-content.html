@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iframe Content</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f3f4f6;
+        }
+        .iframe-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="iframe-content">
+        <h3>Content Inside Iframe</h3>
+        <p>This content is loaded in an iframe for testing purposes.</p>
+        <button id="iframe-button">Click Me (Inside Iframe)</button>
+        <p id="iframe-message"></p>
+    </div>
+
+    <script>
+        document.getElementById('iframe-button').addEventListener('click', function() {
+            document.getElementById('iframe-message').textContent = 'Button inside iframe was clicked!';
+        });
+    </script>
+</body>
+</html>
