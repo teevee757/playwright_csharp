@@ -1,6 +1,8 @@
 // Global using directives for PlaywrightTestFramework.Data
 
-global using Microsoft.EntityFrameworkCore;
+global using Bogus;
 global using Microsoft.Extensions.Configuration;
 global using Microsoft.Extensions.Logging;
-global using Bogus;
+global using PlaywrightTestFramework.Core.Constants;
+global using PlaywrightTestFramework.Data.Constants;
+global using System.ComponentModel.DataAnnotations;
