@@ -57,7 +57,7 @@ public abstract class BaseTestDataBuilder<T> : ITestDataBuilder<T> where T : cla
 
         _logger?.LogDebug("Building {Count} instances of {Type}", count, typeof(T).Name);
         var instances = Faker.Generate(count);
-        
+
         foreach (var instance in instances)
         {
             OnAfterBuild(instance);

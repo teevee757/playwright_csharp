@@ -38,8 +38,8 @@ public class TestUserBuilder : BaseTestDataBuilder<TestUser>
         }
 
         return faker
-            .RuleFor(u => u.Id, f => UseUniqueIdentifiers 
-                ? GenerateUniqueId(DataConstants.Prefixes.TestUsername) 
+            .RuleFor(u => u.Id, f => UseUniqueIdentifiers
+                ? GenerateUniqueId(DataConstants.Prefixes.TestUsername)
                 : f.Random.Guid().ToString())
             .RuleFor(u => u.FirstName, f => f.Name.FirstName())
             .RuleFor(u => u.LastName, f => f.Name.LastName())
@@ -49,8 +49,8 @@ public class TestUserBuilder : BaseTestDataBuilder<TestUser>
             .RuleFor(u => u.Email, (f, u) => UseUniqueIdentifiers
                 ? $"{DataConstants.Prefixes.TestEmail}{u.Username}@{_emailDomain ?? "example.com"}"
                 : f.Internet.Email(u.FirstName, u.LastName, _emailDomain))
-            .RuleFor(u => u.Password, f => _role == DataConstants.TestUsers.AdminRole 
-                ? $"Admin@{f.Random.AlphaNumeric(8)}" 
+            .RuleFor(u => u.Password, f => _role == DataConstants.TestUsers.AdminRole
+                ? $"Admin@{f.Random.AlphaNumeric(8)}"
                 : DataConstants.TestUsers.DefaultPassword)
             .RuleFor(u => u.PhoneNumber, f => f.Phone.PhoneNumber())
             .RuleFor(u => u.DateOfBirth, f => f.Date.Past(

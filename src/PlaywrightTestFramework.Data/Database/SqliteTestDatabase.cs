@@ -73,7 +73,7 @@ public class SqliteTestDatabase : BaseTestDatabase
         // Get all table names
         var getTablesSql = "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'";
         await using var getTablesCmd = new SqliteCommand(getTablesSql, connection);
-        
+
         var tables = new List<string>();
         await using (var reader = await getTablesCmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false))
         {
@@ -84,8 +84,8 @@ public class SqliteTestDatabase : BaseTestDatabase
         }
 
         // Disable foreign keys and delete from all tables
-        await using var transaction = await connection.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
-        
+        await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+
         await using (var pragmaCmd = new SqliteCommand("PRAGMA foreign_keys = OFF", connection, transaction))
         {
             await pragmaCmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);

@@ -1,0 +1,213 @@
+version: "1.0"
+
+dataProfiles:
+  - id: registered-customer
+    name: Registered Customer
+    description: A customer with verified email and saved address
+    strategy: per-story
+    seederClass: PlaywrightTestFramework.Data.Seeders.CustomerSeeder
+    cleanup: true
+
+  - id: product-catalog
+    name: Product Catalog
+    description: Standard product catalog with 10+ items across categories
+    strategy: shared
+    dataFile: test-data/products.json
+    cleanup: false
+
+  - id: empty-cart
+    name: Empty Shopping Cart
+    description: Customer with an empty cart (clean state)
+    strategy: per-step
+    cleanup: true
+
+  - id: cart-with-items
+    name: Cart With Items
+    description: Customer with 2 items already in cart
+    strategy: per-story
+    seederClass: PlaywrightTestFramework.Data.Seeders.CartSeeder
+    cleanup: true
+
+stories:
+  - id: user-registration
+    name: New User Registration
+    description: Complete registration flow from landing page to verified account
+    tags: [smoke, auth, P0]
+    priority: P0
+    auth:
+      username: new-user@test.com
+      session: registration
+      role: guest
+    onFailure: stop-story
+    steps:
+      - id: visit-signup
+        name: Navigate to signup page
+        scenario: "Features/Authentication/Registration.feature::User visits signup page"
+        expectedOutcome: Signup form is displayed
+
+      - id: fill-form
+        name: Fill registration form
+        scenario: "Features/Authentication/Registration.feature::User fills registration form"
+        dataRequirements: []
+        expectedOutcome: Form submitted successfully
+        producesState: true
+        outputs: [userId, email]
+
+      - id: verify-email
+        name: Verify email confirmation
+        scenario: "Features/Authentication/Registration.feature::User verifies email"
+        expectedOutcome: Account is verified and user is logged in
+
+  - id: user-login
+    name: Existing User Login
+    description: Login with existing credentials and verify session
+    tags: [smoke, auth, P0]
+    priority: P0
+    dependsOn: [user-registration]
+    auth:
+      username: customer@test.com
+      session: default
+      role: customer
+    onFailure: stop-story
+    steps:
+      - id: navigate-login
+        name: Navigate to login page
+        scenario: "Features/Authentication/Login.feature::User navigates to login"
+        expectedOutcome: Login form is displayed
+
+      - id: submit-credentials
+        name: Submit valid credentials
+        scenario: "Features/Authentication/Login.feature::Successful login with valid credentials"
+        dataRequirements: [registered-customer]
+        expectedOutcome: User is authenticated and redirected to dashboard
+        producesState: true
+
+  - id: browse-products
+    name: Browse Product Catalog
+    description: Search, filter, and view product details
+    tags: [regression, catalog, P1]
+    priority: P1
+    dependsOn: [user-login]
+    auth:
+      username: customer@test.com
+      session: shopping
+      role: customer
+    steps:
+      - id: view-catalog
+        name: View product catalog
+        scenario: "Features/Products/Catalog.feature::User views product catalog"
+        dataRequirements: [product-catalog]
+        expectedOutcome: Products are displayed with images and prices
+
+      - id: search-product
+        name: Search for a product
+        scenario: "Features/Products/Catalog.feature::User searches for product"
+        dataRequirements: [product-catalog]
+        expectedOutcome: Search results match query
+
+      - id: view-details
+        name: View product details
+        scenario: "Features/Products/Catalog.feature::User views product details"
+        expectedOutcome: Product detail page shows full information
+
+  - id: purchase-flow
+    name: Complete Purchase Flow
+    description: End-to-end purchase from cart to order confirmation
+    tags: [e2e, checkout, P0]
+    priority: P0
+    dependsOn: [user-login, browse-products]
+    auth:
+      username: customer@test.com
+      session: checkout
+      role: customer
+    onFailure: stop-story
+    steps:
+      - id: add-to-cart
+        name: Add product to cart
+        scenario: "Features/Cart/Shopping.feature::User adds product to cart"
+        dataRequirements: [product-catalog, empty-cart]
+        expectedOutcome: Product appears in cart with correct quantity
+        producesState: true
+        outputs: [cartId]
+
+      - id: view-cart
+        name: View shopping cart
+        scenario: "Features/Cart/Shopping.feature::User views cart"
+        expectedOutcome: Cart shows all added items with totals
+
+      - id: proceed-checkout
+        name: Proceed to checkout
+        scenario: "Features/Checkout/Checkout.feature::User proceeds to checkout"
+        dataRequirements: [cart-with-items]
+        expectedOutcome: Checkout page displays with shipping options
+
+      - id: enter-shipping
+        name: Enter shipping information
+        scenario: "Features/Checkout/Checkout.feature::User enters shipping info"
+        expectedOutcome: Shipping info saved, payment step shown
+
+      - id: enter-payment
+        name: Enter payment details
+        scenario: "Features/Checkout/Checkout.feature::User enters payment"
+        expectedOutcome: Payment processed successfully
+        producesState: true
+        outputs: [orderId, confirmationNumber]
+
+      - id: confirm-order
+        name: Verify order confirmation
+        scenario: "Features/Checkout/Checkout.feature::User sees order confirmation"
+        expectedOutcome: Confirmation page shows order details and number
+
+  - id: admin-order-management
+    name: Admin Manages Orders
+    description: Admin views and processes the order created in purchase flow
+    tags: [e2e, admin, P1]
+    priority: P1
+    dependsOn: [purchase-flow]
+    auth:
+      username: admin@test.com
+      session: order-management
+      role: admin
+    steps:
+      - id: view-orders
+        name: Admin views order list
+        scenario: "Features/Admin/Orders.feature::Admin views all orders"
+        expectedOutcome: Order list includes the newly created order
+
+      - id: process-order
+        name: Admin processes order
+        scenario: "Features/Admin/Orders.feature::Admin processes order"
+        expectedOutcome: Order status updated to processing
+
+suites:
+  - id: smoke
+    name: Smoke Tests
+    type: smoke
+    tags: [P0]
+    maxDuration: "5m"
+    executionStrategy: dependency-ordered
+    stories:
+      - user-registration
+      - user-login
+      - purchase-flow
+
+  - id: regression
+    name: Full Regression
+    type: regression
+    tags: [P0, P1, P2]
+    executionStrategy: dependency-ordered
+    stories:
+      - user-registration
+      - user-login
+      - browse-products
+      - purchase-flow
+      - admin-order-management
+
+  - id: checkout-only
+    name: Checkout Flow
+    type: e2e
+    tags: [checkout]
+    executionStrategy: sequential
+    stories:
+      - user-login
+      - purchase-flow

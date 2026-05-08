@@ -41,7 +41,7 @@ public class TestDataCleanup : ITestDataCleanup
         }
 
         var item = new TrackedItem(identifier, type, DateTime.UtcNow);
-        
+
         if (_trackedItems.TryAdd(identifier, item))
         {
             _logger.LogDebug("Tracking test data: {Type} - {Identifier}", type, identifier);

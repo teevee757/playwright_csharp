@@ -168,7 +168,7 @@ public static class ConfigurationExtensions
     {
         // Bind and validate main configuration
         services.Configure<TestConfiguration>(configuration);
-        services.AddSingleton(sp => 
+        services.AddSingleton(sp =>
         {
             var config = sp.GetRequiredService<IOptions<TestConfiguration>>().Value;
             config.Validate();
@@ -197,7 +197,7 @@ public static class ConfigurationExtensions
     public static string GetRequiredValue(this IConfiguration configuration, string key)
     {
         var value = configuration[key];
-        
+
         if (string.IsNullOrWhiteSpace(value))
         {
             throw new ConfigurationException(

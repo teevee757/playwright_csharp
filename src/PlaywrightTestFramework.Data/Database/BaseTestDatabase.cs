@@ -44,7 +44,7 @@ public abstract class BaseTestDatabase : ITestDatabase
     {
         Logger.LogInformation("Resetting database");
         await ClearAsync(cancellationToken).ConfigureAwait(false);
-        
+
         if (Options.AutoSeed)
         {
             await SeedAsync(cancellationToken).ConfigureAwait(false);
@@ -95,7 +95,7 @@ public abstract class BaseTestDatabase : ITestDatabase
 
         Logger.LogInformation("Executing SQL file: {FilePath}", filePath);
         var sql = await File.ReadAllTextAsync(filePath, cancellationToken).ConfigureAwait(false);
-        
+
         // Split by GO statements (SQL Server) or semicolons
         var batches = sql.Split(new[] { "\nGO\n", "\nGO\r\n", ";\n" }, StringSplitOptions.RemoveEmptyEntries);
 

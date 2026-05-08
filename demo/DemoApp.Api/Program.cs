@@ -46,8 +46,9 @@ app.MapPost("/api/products", (Product product) =>
 app.MapPut("/api/products/{id}", (int id, Product updatedProduct) =>
 {
     var product = products.FirstOrDefault(p => p.Id == id);
-    if (product == null) return Results.NotFound();
-    
+    if (product == null)
+        return Results.NotFound();
+
     // In a real app, update the product
     return Results.Ok(updatedProduct);
 });
@@ -67,14 +68,14 @@ app.MapPost("/api/auth/register", (UserRegistration registration) =>
     {
         return Results.BadRequest(new { message = "User already exists" });
     }
-    
+
     var user = new User
     {
         Id = users.Count + 1,
         Name = registration.Name,
         Email = registration.Email
     };
-    
+
     users.Add(user);
     return Results.Ok(new { user, token = "demo-token-" + Guid.NewGuid() });
 });
@@ -82,7 +83,7 @@ app.MapPost("/api/auth/register", (UserRegistration registration) =>
 app.MapPost("/api/auth/login", (UserLogin login) =>
 {
     var user = users.FirstOrDefault(u => u.Email == login.Email);
-    
+
     if (user == null)
     {
         // For demo purposes, create user on login
@@ -94,7 +95,7 @@ app.MapPost("/api/auth/login", (UserLogin login) =>
         };
         users.Add(user);
     }
-    
+
     return Results.Ok(new { user, token = "demo-token-" + Guid.NewGuid() });
 });
 
@@ -105,7 +106,7 @@ app.MapPost("/api/orders", (Order order) =>
     order.OrderDate = DateTime.UtcNow;
     order.Status = "Pending";
     orders.Add(order);
-    
+
     return Results.Ok(new { orderId = order.Id, message = "Order placed successfully" });
 });
 

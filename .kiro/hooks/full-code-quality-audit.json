@@ -1,0 +1,13 @@
+{
+  "name": "Full Code Quality Audit",
+  "description": "Comprehensive code quality audit combining Playwright, C#/.NET, and OOP principles audits",
+  "trigger": {
+    "type": "manual",
+    "buttonText": "🔍 Full Audit"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "Perform a comprehensive code quality audit using #playwright-audit #csharp-audit #oop-audit context keys.\n\nAudit the current file or selected files for:\n\n**Playwright Issues:**\n- Wait strategy violations (hardcoded waits, networkidle, force actions)\n- Poor locator strategies (CSS classes, XPath, non-unique)\n- Query + Assert pattern (should use Expect)\n- API misuse (deprecated methods, wrong patterns)\n- Race conditions in API waits\n\n**C# & .NET Issues:**\n- Async/await violations (deadlocks, missing ConfigureAwait)\n- Null reference issues (NRE risks, excessive null-forgiving)\n- Resource leaks (missing using, IDisposable)\n- DI anti-patterns (service locator, new keyword)\n- Performance issues (string concat, boxing, multiple enumerations)\n- Modern C# under-utilization (old syntax)\n- Exception handling mistakes\n\n**OOP & SOLID Issues:**\n- Single Responsibility violations (god classes)\n- Open/Closed violations (modification over extension)\n- Liskov Substitution violations (broken contracts)\n- Interface Segregation violations (fat interfaces)\n- Dependency Inversion violations (concrete dependencies)\n\n**Output Format:**\nFor each issue:\n```\n[SEVERITY] Issue Title\nLocation: File:Line\nProblem: What's wrong\nStandard: Which principle/standard violated\nImpact: Why it matters\nFix: Specific recommendation with code example\n```\n\n**Severity Levels:**\n- CRITICAL: Runtime errors, deadlocks, memory leaks, security issues\n- HIGH: SOLID violations, testability issues, major anti-patterns\n- MEDIUM: Code smells, performance issues, missing docs\n- LOW: Style issues, minor optimizations\n\nBe thorough. Challenge every decision. Demand excellence."
+  },
+  "enabled": true
+}

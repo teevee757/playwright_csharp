@@ -5,6 +5,7 @@
       "companyName": "Playwright Test Framework",
       "copyrightText": "Copyright (c) {companyName}. All rights reserved.",
       "xmlHeader": false,
+      "headerDecoration": "",
       "fileNamingConvention": "stylecop",
       "documentInterfaces": true,
       "documentExposedElements": true,
@@ -14,7 +15,8 @@
     },
     "namingRules": {
       "allowCommonHungarianPrefixes": false,
-      "allowedHungarianPrefixes": []
+      "allowedHungarianPrefixes": [],
+      "allowedNamespaceComponents": []
     },
     "orderingRules": {
       "usingDirectivesPlacement": "outsideNamespace",
@@ -34,7 +36,8 @@
         "interface",
         "struct",
         "enum",
-        "delegate"
+        "delegate",
+        "record"
       ]
     },
     "layoutRules": {

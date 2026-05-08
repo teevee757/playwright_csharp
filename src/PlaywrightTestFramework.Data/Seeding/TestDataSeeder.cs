@@ -51,7 +51,7 @@ public class TestDataSeeder : ITestDataSeeder
         _logger.LogInformation("Seeding {Count} test users", count);
 
         var users = _dataFactory.CreateUsers(count).ToList();
-        
+
         // Insert users into database
         foreach (var user in users)
         {
@@ -70,7 +70,7 @@ public class TestDataSeeder : ITestDataSeeder
         _logger.LogInformation("Seeding {Count} test products", count);
 
         var products = _dataFactory.CreateProducts(count).ToList();
-        
+
         // Insert products into database
         foreach (var product in products)
         {

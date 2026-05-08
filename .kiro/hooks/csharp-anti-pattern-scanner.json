@@ -1,0 +1,13 @@
+{
+  "name": "C# Anti-Pattern Scanner",
+  "description": "Automatically scans C# files for common anti-patterns and violations when saved",
+  "trigger": {
+    "type": "onFileSave",
+    "filePattern": "**/*.cs"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "Scan the saved C# file for anti-patterns using #csharp-audit context. Focus on:\n\n1. Async/await violations (.Result, .Wait(), async void, missing ConfigureAwait)\n2. Null reference issues (excessive !, missing null checks)\n3. Resource leaks (missing using statements, IDisposable not disposed)\n4. DI anti-patterns (new keyword for services, service locator)\n5. Performance issues (string concatenation in loops, multiple LINQ enumerations)\n6. Old C# syntax (can be modernized to C# 12/13 features)\n7. Exception handling (catching Exception, empty catch blocks)\n8. SOLID violations (god classes, concrete dependencies)\n9. Missing XML documentation on public APIs\n10. Magic numbers and strings (should be constants)\n\nProvide:\n- Severity level (CRITICAL, HIGH, MEDIUM, LOW)\n- Line numbers\n- Specific issue description\n- Fix recommendation with code example\n\nIf no issues found, respond with: \"✅ No anti-patterns detected.\"\n\nBe concise but thorough. Focus on actionable feedback."
+  },
+  "enabled": true
+}

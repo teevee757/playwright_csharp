@@ -87,7 +87,7 @@ public class TestDataSeederFactory
         {
             optionsBuilder.UseSqlite(database.ConnectionString);
         }
-        else if (database.ConnectionString.Contains("Server=") || 
+        else if (database.ConnectionString.Contains("Server=") ||
                  (database.ConnectionString.Contains("Data Source=") && !database.ConnectionString.Contains(".db")))
         {
             optionsBuilder.UseSqlServer(database.ConnectionString);

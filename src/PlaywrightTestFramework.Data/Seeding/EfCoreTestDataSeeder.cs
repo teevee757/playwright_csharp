@@ -55,7 +55,7 @@ public class EfCoreTestDataSeeder : ITestDataSeeder
         _logger.LogInformation("Seeding {Count} test users with EF Core", count);
 
         var users = _dataFactory.CreateUsers(count).ToList();
-        
+
         await _dbContext.Users.AddRangeAsync(users, cancellationToken).ConfigureAwait(false);
         await _dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 
@@ -71,7 +71,7 @@ public class EfCoreTestDataSeeder : ITestDataSeeder
         _logger.LogInformation("Seeding {Count} test products with EF Core", count);
 
         var products = _dataFactory.CreateProducts(count).ToList();
-        
+
         await _dbContext.Products.AddRangeAsync(products, cancellationToken).ConfigureAwait(false);
         await _dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 
@@ -106,7 +106,7 @@ public class EfCoreTestDataSeeder : ITestDataSeeder
         _logger.LogInformation("Seeding {Count} users with role {Role}", count, role);
 
         var users = _dataFactory.CreateUsers(count, builder => builder.WithRole(role)).ToList();
-        
+
         await _dbContext.Users.AddRangeAsync(users, cancellationToken).ConfigureAwait(false);
         await _dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 
@@ -124,7 +124,7 @@ public class EfCoreTestDataSeeder : ITestDataSeeder
         _logger.LogInformation("Seeding {Count} products in category {Category}", count, category);
 
         var products = _dataFactory.CreateProducts(count, builder => builder.WithCategory(category)).ToList();
-        
+
         await _dbContext.Products.AddRangeAsync(products, cancellationToken).ConfigureAwait(false);
         await _dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 

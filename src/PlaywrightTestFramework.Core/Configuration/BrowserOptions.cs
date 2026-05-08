@@ -1,6 +1,7 @@
 // BrowserOptions.cs - Browser configuration options
 
 using System.ComponentModel.DataAnnotations;
+using PlaywrightTestFramework.Core.Constants;
 
 namespace PlaywrightTestFramework.Core.Configuration;
 
@@ -13,18 +14,18 @@ public record BrowserOptions
     /// Gets or initializes the browser type (Chromium, Firefox, WebKit).
     /// </summary>
     [Required]
-    public string Type { get; init; } = "Chromium";
+    public string Type { get; init; } = BrowserConstants.Defaults.Type;
 
     /// <summary>
     /// Gets or initializes whether to run browser in headless mode.
     /// </summary>
-    public bool Headless { get; init; } = true;
+    public bool Headless { get; init; } = BrowserConstants.Defaults.Headless;
 
     /// <summary>
     /// Gets or initializes the slow motion delay in milliseconds.
     /// </summary>
-    [Range(0, 10000)]
-    public int SlowMo { get; init; } = 0;
+    [Range(BrowserConstants.Defaults.MinSlowMo, BrowserConstants.Defaults.MaxSlowMo)]
+    public int SlowMo { get; init; } = BrowserConstants.Defaults.SlowMo;
 
     /// <summary>
     /// Gets or initializes additional browser launch arguments.
@@ -34,14 +35,14 @@ public record BrowserOptions
     /// <summary>
     /// Gets or initializes the default timeout in milliseconds.
     /// </summary>
-    [Range(1000, 300000)]
-    public int TimeoutMs { get; init; } = 30000;
+    [Range(GlobalConstants.Timeouts.ShortMs, GlobalConstants.Timeouts.LongMs)]
+    public int TimeoutMs { get; init; } = GlobalConstants.Timeouts.DefaultMs;
 
     /// <summary>
     /// Gets or initializes the default navigation timeout in milliseconds.
     /// </summary>
-    [Range(1000, 300000)]
-    public int NavigationTimeoutMs { get; init; } = 30000;
+    [Range(GlobalConstants.Timeouts.ShortMs, GlobalConstants.Timeouts.LongMs)]
+    public int NavigationTimeoutMs { get; init; } = GlobalConstants.Timeouts.NavigationMs;
 
     /// <summary>
     /// Gets or initializes whether to enable tracing.
@@ -56,14 +57,30 @@ public record BrowserOptions
     /// <summary>
     /// Gets or initializes the viewport width.
     /// </summary>
-    [Range(320, 7680)]
-    public int ViewportWidth { get; init; } = 1280;
+    [Range(GlobalConstants.Viewport.MinWidth, GlobalConstants.Viewport.MaxWidth)]
+    public int ViewportWidth { get; init; } = GlobalConstants.Viewport.DefaultWidth;
 
     /// <summary>
     /// Gets or initializes the viewport height.
     /// </summary>
-    [Range(240, 4320)]
-    public int ViewportHeight { get; init; } = 720;
+    [Range(GlobalConstants.Viewport.MinHeight, GlobalConstants.Viewport.MaxHeight)]
+    public int ViewportHeight { get; init; } = GlobalConstants.Viewport.DefaultHeight;
+
+    /// <summary>
+    /// Gets or initializes the base URL for the application under test.
+    /// When set, page.GotoAsync("/path") resolves relative to this URL.
+    /// </summary>
+    public string? BaseUrl { get; init; }
+
+    /// <summary>
+    /// Gets or initializes the default locale for browser contexts.
+    /// </summary>
+    public string DefaultLocale { get; init; } = GlobalConstants.Localization.DefaultLocale;
+
+    /// <summary>
+    /// Gets or initializes the default timezone for browser contexts.
+    /// </summary>
+    public string DefaultTimezone { get; init; } = GlobalConstants.Localization.DefaultTimezone;
 
     /// <summary>
     /// Converts BrowserOptions to Playwright's BrowserTypeLaunchOptions.

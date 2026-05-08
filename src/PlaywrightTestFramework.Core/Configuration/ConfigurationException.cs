@@ -35,7 +35,7 @@ public class ConfigurationException : Exception
     /// </summary>
     /// <param name="message">The error message.</param>
     /// <param name="innerException">The inner exception.</param>
-    public ConfigurationException(string message, Exception innerException) 
+    public ConfigurationException(string message, Exception innerException)
         : base(message, innerException)
     {
     }
@@ -46,7 +46,7 @@ public class ConfigurationException : Exception
     /// <param name="message">The error message.</param>
     /// <param name="configKey">The configuration key that caused the error.</param>
     /// <param name="innerException">The inner exception.</param>
-    public ConfigurationException(string message, string configKey, Exception innerException) 
+    public ConfigurationException(string message, string configKey, Exception innerException)
         : base(message, innerException)
     {
         ConfigKey = configKey;

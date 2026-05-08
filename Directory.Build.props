@@ -28,6 +28,6 @@
 
   <!-- Compiler Configuration -->
   <PropertyGroup>
-    <NoWarn>$(NoWarn);1591</NoWarn> <!-- Missing XML comment for publicly visible type or member -->
+    <NoWarn>$(NoWarn);1591;SA0002</NoWarn>
   </PropertyGroup>
 </Project>

@@ -1,5 +1,6 @@
 // TestDatabaseFactory.cs - Factory for creating test databases with Testcontainers
 
+using DotNet.Testcontainers.Builders;
 using PlaywrightTestFramework.Data.Configuration;
 using Testcontainers.MsSql;
 using Testcontainers.PostgreSql;

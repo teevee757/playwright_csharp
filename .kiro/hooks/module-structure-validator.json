@@ -1,0 +1,13 @@
+{
+  "name": "Module Structure Validator",
+  "description": "Validate module structure compliance when module files are modified",
+  "enabled": true,
+  "trigger": {
+    "type": "manual",
+    "buttonLabel": "🔍 Validate Module Structure"
+  },
+  "action": {
+    "type": "agent_message",
+    "message": "Validate all modules against module-structure-standards.md:\n\nFor each module in src/PlaywrightTestFramework.*:\n\n1. Check required files exist:\n   ✓ Constants/{ModuleName}Constants.cs\n   ✓ GlobalUsings.cs\n   ✓ README.md\n   ✓ {ModuleName}.csproj\n\n2. Verify .csproj structure:\n   ✓ TargetFramework is net9.0\n   ✓ Nullable is enabled\n   ✓ LangVersion is 13\n   ✓ References PlaywrightTestFramework.Core (except Core itself)\n\n3. Check GlobalUsings.cs:\n   ✓ Includes PlaywrightTestFramework.Core.Constants\n   ✓ Includes common namespaces\n   ✓ Sorted alphabetically\n\n4. Verify constants file:\n   ✓ Uses nested static classes for organization\n   ✓ Has XML documentation\n   ✓ No magic values in the module's code\n\n5. Check Configuration/{ModuleName}Options.cs (if applicable):\n   ✓ Uses record type\n   ✓ Uses init properties\n   ✓ Has validation attributes\n   ✓ Defaults reference constants\n\nProvide a compliance report:\n- ✅ Compliant modules\n- ⚠️ Modules with warnings\n- ❌ Modules with violations\n- 📋 Recommended fixes"
+  }
+}

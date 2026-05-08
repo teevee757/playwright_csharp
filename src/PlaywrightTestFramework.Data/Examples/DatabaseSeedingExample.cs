@@ -109,7 +109,7 @@ public class DatabaseSeedingExample
         {
             // Create admin users
             var admins = factory.CreateUsers(3, builder => builder.AsAdmin());
-            
+
             // Create premium products
             var premiumProducts = factory.CreateProducts(10, builder =>
                 builder.WithCategory("Premium").WithPriceRange(100m, 1000m));

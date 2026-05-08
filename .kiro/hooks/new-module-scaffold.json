@@ -1,0 +1,13 @@
+{
+  "name": "New Module Scaffold",
+  "description": "Automatically scaffold required components when a new module is created",
+  "enabled": true,
+  "trigger": {
+    "type": "file_created",
+    "pattern": "src/PlaywrightTestFramework.*/PlaywrightTestFramework.*.csproj"
+  },
+  "action": {
+    "type": "agent_message",
+    "message": "A new module .csproj file was detected. Following module-structure-standards.md, please:\n\n1. Extract the module name from the .csproj path\n2. Create the required module structure:\n   - Constants/{ModuleName}Constants.cs\n   - GlobalUsings.cs\n   - README.md\n3. If this is a new module (not Core), create Configuration/{ModuleName}Options.cs in the Core module\n4. Add the configuration section name to GlobalConstants.ConfigSections\n5. Verify the .csproj has correct structure (net9.0, nullable enabled, LangVersion 13)\n6. Add ProjectReference to PlaywrightTestFramework.Core if not already present\n7. Add the module to the solution file if not already included\n\nProvide a summary of what was created and any manual steps needed."
+  }
+}

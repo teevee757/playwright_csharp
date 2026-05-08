@@ -62,26 +62,26 @@ public class TestConfiguration
 
         if (!Validator.TryValidateObject(this, validationContext, validationResults, validateAllProperties: true))
         {
-            var errors = string.Join(Environment.NewLine, 
+            var errors = string.Join(Environment.NewLine,
                 validationResults.Select(r => $"  - {r.ErrorMessage}"));
-            
+
             throw new ValidationException(
                 $"Configuration validation failed:{Environment.NewLine}{errors}");
         }
 
         // Validate nested objects
         ValidateNestedObject(Browser, nameof(Browser));
-        
+
         if (Api is not null)
         {
             ValidateNestedObject(Api, nameof(Api));
         }
-        
+
         if (Database is not null)
         {
             ValidateNestedObject(Database, nameof(Database));
         }
-        
+
         ValidateNestedObject(Authentication, nameof(Authentication));
         ValidateNestedObject(Parallel, nameof(Parallel));
         ValidateNestedObject(Logging, nameof(Logging));
@@ -95,9 +95,9 @@ public class TestConfiguration
 
         if (!Validator.TryValidateObject(obj, validationContext, validationResults, validateAllProperties: true))
         {
-            var errors = string.Join(Environment.NewLine, 
+            var errors = string.Join(Environment.NewLine,
                 validationResults.Select(r => $"  - {propertyName}.{r.ErrorMessage}"));
-            
+
             throw new ValidationException(
                 $"Configuration validation failed for {propertyName}:{Environment.NewLine}{errors}");
         }

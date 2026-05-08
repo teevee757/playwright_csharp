@@ -1,0 +1,13 @@
+{
+  "name": "Module Constants Audit",
+  "description": "Audit code files for hardcoded values that should be constants",
+  "enabled": true,
+  "trigger": {
+    "type": "file_saved",
+    "pattern": "src/**/*.cs"
+  },
+  "action": {
+    "type": "agent_message",
+    "message": "A C# file was saved. Perform a quick constants audit:\n\n1. Scan the file for hardcoded values:\n   - String literals (except empty strings and single chars)\n   - Numeric literals (except 0, 1, -1)\n   - Boolean literals in configuration contexts\n   - URLs, paths, file names\n   - Timeout values\n   - Error messages\n\n2. Check if these values should be:\n   - In GlobalConstants (if used across modules)\n   - In {ModuleName}Constants (if module-specific)\n   - Left as-is (if truly one-off or test data)\n\n3. If violations found, report:\n   - Location (file:line)\n   - Hardcoded value\n   - Recommended constant location\n   - Suggested constant name\n\nOnly report if violations are found. If the file is clean, respond with 'No hardcoded values detected.'"
+  }
+}

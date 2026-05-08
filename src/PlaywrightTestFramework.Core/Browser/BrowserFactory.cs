@@ -1,6 +1,7 @@
 // BrowserFactory.cs - Factory for creating and configuring Playwright browser instances
 
 using PlaywrightTestFramework.Core.Configuration;
+using PlaywrightTestFramework.Core.Constants;
 
 namespace PlaywrightTestFramework.Core.Browser;
 
@@ -67,8 +68,8 @@ public class BrowserFactory(IConfiguration configuration, ILogger<BrowserFactory
 
         var contextOptions = new BrowserNewContextOptions(device)
         {
-            Locale = "en-US",
-            TimezoneId = "America/New_York"
+            Locale = GlobalConstants.Localization.DefaultLocale,
+            TimezoneId = GlobalConstants.Localization.DefaultTimezone
         };
 
         return await browser.NewContextAsync(contextOptions);
